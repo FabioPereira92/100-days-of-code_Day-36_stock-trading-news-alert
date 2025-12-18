@@ -7,10 +7,10 @@ COMPANY_NAME = "Tesla Inc"
 STOCK_ENDPOINT = "https://www.alphavantage.co/query"
 NEWS_ENDPOINT = "https://newsapi.org/v2/everything"
 
-STOCK_API_KEY = "A0ZH0FAM68ICS542"
+STOCK_API_KEY = "JJ2RNJBUGSK1XOFB"
 NEWS_API_KEY = "6107871fd9a7488aad3ed84964c41236"
 TWILIO_SID = "ACf81f123fed12d80eb3c2ecef794ef48f"
-TWILIO_AUTH_TOKEN = "f7dd65f752f308477aaf564f8f36284f"
+TWILIO_AUTH_TOKEN = "4eb5b609938aeed393c9da4923973620"
 
     ## STEP 1: Use https://www.alphavantage.co/documentation/#daily
 # When stock price increase/decreases by 5% between yesterday and the day before yesterday then print("Get News").
@@ -50,7 +50,7 @@ diff_percent = round((difference / float(yesterday_closing_price)) * 100)
 
 #Instead of printing ("Get News"), use the News API to get articles related to the COMPANY_NAME.
 
-if abs(diff_percent) > 1:
+if abs(diff_percent) > 5:
     news_params = {
         "apiKey": NEWS_API_KEY,
         "qInTitle": COMPANY_NAME,
@@ -74,7 +74,7 @@ if abs(diff_percent) > 1:
     for article in formatted_articles:
         message = client.messages.create(
             body=article,
-            from="+15017122661",
+            from_="+13192505064",
             to="+351936106191"
         )
 
